@@ -1,0 +1,79 @@
+.bigger-smaller-container{
+    margin-top: 7px;
+}
+
+.bigger-smaller-container .title-bigger-smaller{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.bigger-smaller-container .title-bigger-smaller i{
+    color: #000;
+    font-weight: 500;
+    font-size: 1.2em;
+}
+
+.bigger-smaller-container .title-bigger-smaller h3{
+    color: #000;
+    font-weight: 500;
+    font-size: 1.2em;
+}
+
+.bigger-smaller-container .content-bigger-smaller {
+    border-radius: 7px;
+    margin-top: 5px;
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(90deg, rgb(19, 45, 86), rgb(59, 74, 208));
+}
+
+.bigger-smaller-container .content-bigger-smaller .grid-bigger-smaller{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.bigger-smaller-container .content-bigger-smaller .grid-bigger-smaller div{
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    width: 50%;
+}
+
+.bigger-smaller-container .content-bigger-smaller h4{
+    font-size: 1em;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 7px;
+}
+
+.bigger-smaller-container .content-bigger-smaller span{
+    display: flex;
+    justify-content: center;
+}
+
+.bigger-smaller-container .content-bigger-smaller span p{
+    background: linear-gradient(90deg, #198754, #3bbc80);
+    color: #ffffff;
+    font-size: .95em;
+    font-weight: 500;
+    width: 150px;
+    margin-bottom: 7px;
+    border-radius: 5px;
+    padding: 3px 7px;
+}
+
+.bigger-smaller-container .content-bigger-smaller strong{
+    font-size: .85em;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.bigger-smaller-container .content-bigger-smaller p{
+    font-size: .8em;
+    font-weight: 300;
+    color: #ffffff;
+}

@@ -1,0 +1,54 @@
+@import url('reset/reset.css');
+
+@import url('pages/home.css');
+@import url('pages/single.css');
+@import url('pages/orderDetails.css');
+@import url('pages/campanhas.css');
+@import url('pages/comunicados.css');
+@import url('pages/termodeuso.css');
+@import url('pages/meusnumeros.css');
+@import url('pages/cadastrar.css');
+@import url('pages/contato.css');
+@import url('pages/obrigado.css');
+@import url('pages/404.css');
+@import url('pages/afiliado.css');
+@import url('pages/loginafiliado.css');
+
+@import url('dashboard/login.css');
+@import url('dashboard/home.css');
+@import url('dashboard/campaigns.css');
+@import url('dashboard/orders.css');
+@import url('dashboard/statistics.css');
+@import url('dashboard/ranking.css');
+@import url('dashboard/communications.css');
+@import url('dashboard/users.css');
+@import url('dashboard/settings.css');
+@import url('dashboard/search.css');
+@import url('dashboard/newcampaign.css');
+@import url('dashboard/editorder.css');
+@import url('dashboard/gateways.css');
+@import url('dashboard/affiliate.css');
+@import url('dashboard/editaffiliate.css');
+@import url('dashboard/affiliatesales.css');
+@import url('dashboard/winner.css');
+
+@import url('partials/navbar.css');
+@import url('partials/footer.css');
+@import url('partials/automatic.css');
+@import url('partials/promotions.css');
+@import url('partials/paymentmodal.css');
+@import url('partials/drawtitles.css');
+@import url('partials/ranking.css');
+@import url('partials/normal.css');
+@import url('partials/socials.css');
+@import url('partials/animals.css');
+@import url('partials/socialsicons.css');
+@import url('partials/rouletteoptions.css');
+@import url('partials/awardsroulette.css');
+@import url('partials/awardsboxes.css');
+@import url('partials/boxesoptions.css');
+@import url('partials/doublechance.css');
+@import url('partials/biggerandsmaller.css');
+
+@import url('partials/dashboard/sidebar.css');
+@import url('partials/dashboard/menu.css');
