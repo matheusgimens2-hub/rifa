@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background: #f8f9fa; }
+        .login-container { max-width: 400px; margin: 80px auto; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .dashboard { max-width: 800px; margin: 40px auto; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginBox">
+        <h3 class="mb-4 text-center">Login Administrativo</h3>
+        <div class="form-group">
+            <label for="user">Usuário</label>
+            <input type="text" class="form-control" id="user" placeholder="Digite o usuário">
+        </div>
+        <div class="form-group">
+            <label for="pass">Senha</label>
+            <input type="password" class="form-control" id="pass" placeholder="Digite a senha">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="login()">Entrar</button>
+        <div id="loginError" class="text-danger mt-2 hidden">Usuário ou senha inválidos!</div>
+    </div>
+    <div class="dashboard hidden" id="dashboard">
+        <h2>Painel Administrativo</h2>
+        <p>Bem-vindo! Escolha uma opção no menu para editar o site.</p>
+        <ul>
+            <li><a href="#" onclick="mostrarEditarValorRifa();return false;">Editar valor da rifa</a></li>
+            <li><a href="#" onclick="alert('Funcionalidade em desenvolvimento')">Editar textos</a></li>
+            <li><a href="#" onclick="alert('Funcionalidade em desenvolvimento')">Editar imagens</a></li>
+            <li><a href="#" onclick="alert('Funcionalidade em desenvolvimento')">Gerenciar campanhas</a></li>
+        </ul>
+        <div id="editarValorRifaBox" class="card p-4 mt-4 hidden" style="max-width:400px;">
+            <h5>Editar valor da rifa</h5>
+            <form id="formValorRifa">
+                <div class="form-group">
+                    <label for="valorRifa">Valor (R$)</label>
+                    <input type="number" step="0.01" min="0.01" class="form-control" id="valorRifa" required>
+                </div>
+                <button type="submit" class="btn btn-success">Salvar</button>
+                <button type="button" class="btn btn-link" onclick="fecharEditarValorRifa()">Cancelar</button>
+                <div id="msgValorRifa" class="mt-2"></div>
+            </form>
+        </div>
+        <button class="btn btn-secondary mt-3" onclick="logout()">Sair</button>
+    </div>
+    <script src="admin.js"></script>
+    <script>
+    function mostrarEditarValorRifa() {
+        document.getElementById('editarValorRifaBox').classList.remove('hidden');
+        // Carregar valor atual
+        fetch('rifa-config.json')
+            .then(r=>r.json())
+            .then(cfg=>{
+                document.getElementById('valorRifa').value = cfg.valor_rifa;
+            });
+    }
+    function fecharEditarValorRifa() {
+        document.getElementById('editarValorRifaBox').classList.add('hidden');
+        document.getElementById('msgValorRifa').innerText = '';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('formValorRifa').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const valor = parseFloat(document.getElementById('valorRifa').value);
+            if (isNaN(valor) || valor < 0.01) {
+                document.getElementById('msgValorRifa').innerText = 'Valor inválido.';
+                return;
+            }
+            // Salvar no localStorage (simulação, pois não há backend)
+            localStorage.setItem('valor_rifa', valor);
+            document.getElementById('msgValorRifa').innerText = 'Valor salvo! (Apenas local, recarregue para testar)';
+        });
+    });
+    </script>
+</body>
+</html>

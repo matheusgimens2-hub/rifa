@@ -19,6 +19,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const icon3 = btnRegisterSuccess.querySelector('i');
     const spinner3 = btnRegisterSuccess.querySelector('img');
 
+    // Atualizar valor da rifa do localStorage/config
+    const totalInput = form1.querySelector('input[name="total"]');
+    if (totalInput) {
+        let valorRifa = localStorage.getItem('valor_rifa');
+        if (!valorRifa) {
+            fetch('/admin/rifa-config.json')
+                .then(r=>r.json())
+                .then(cfg=>{
+                    valorRifa = cfg.valor_rifa;
+                    totalInput.value = valorRifa;
+                });
+        } else {
+            totalInput.value = valorRifa;
+        }
+    }
+
     btnContinue.addEventListener('click', async function(event) {
         event.preventDefault();
         if (!phoneInput.value) {
